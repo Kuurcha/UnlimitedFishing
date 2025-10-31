@@ -6,6 +6,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using static UnlimitedFishing.UnlimitedFishing;
 
 namespace UnlimitedFishing.Content.Tiles
 {
@@ -34,11 +35,27 @@ namespace UnlimitedFishing.Content.Tiles
 
         public override bool RightClick(int i, int j)
         {
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                bool hasCompletedAQuest = Main.anglerQuestFinished;
 
+                if (!hasCompletedAQuest)
+                {
+                    Main.NewText("Finish your quest first!", Color.Red);
+                    return true;
+                }
 
-            Main.AnglerQuestSwap();
-            Main.NewText("Fishing quest reset");
+                ModPacket packet = Mod.GetPacket();
+                packet.Write((byte)MessageType.TriggerAnglerReset);
+                packet.Write(hasCompletedAQuest);
+                packet.Send();
+            }
+            else
+            {
 
+                Main.AnglerQuestSwap();
+                Main.NewText("Fishing quest reset", Color.LightGreen);
+            }
             return true;
         }
 
