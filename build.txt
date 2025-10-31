@@ -1,0 +1,3 @@
+displayName = Unlimited Fishing
+author = Kurcha
+version = 0.1

@@ -1,0 +1,6 @@
+Items: {
+	ResetMachineItem: {
+		DisplayName: Reset Machine Item
+		Tooltip: ""
+	}
+}
