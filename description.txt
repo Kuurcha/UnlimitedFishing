@@ -1,1 +1,10 @@
-Modify this file with a description of your mod.
+Tired of Angler having limited quests per day? 
+I thought as much myself, and wanted to fix that while playing with my friends.
+Now, the first time you complete a quest you get the RESET MACHINE.
+If you have completed the previous quest of the angler, you can get a new one by right-clicking it.
+
+Works in multiplayer, but before changing the quests, make sure your friends handed in the fish reseting.
+
+Was made because the other mod had the option to reset if everyone completed, or anyone completed. 
+Wanted to have control over it (i.e 2 out of 4 people fish).
+Machine is also craftable with 20 platinum/gold ingots, a goldfish and a diamond

@@ -10,7 +10,7 @@ using static UnlimitedFishing.UnlimitedFishing;
 
 namespace UnlimitedFishing.Content.Tiles
 {
-    public class ResetMachine : ModTile
+    public class ResetMachineTile : ModTile
     {
         public override void SetStaticDefaults()
         {
@@ -21,11 +21,9 @@ namespace UnlimitedFishing.Content.Tiles
 
 
             // Placement
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
-            TileObjectData.newTile.Width = 2;
-            TileObjectData.newTile.Height = 2;
-            TileObjectData.newTile.Origin = new Point16(0, 1);
-            TileObjectData.newTile.CoordinateHeights = new int[2] { 16, 18 };
+            TileObjectData.newTile.CopyFrom(TileObjectData.Style2xX);
+            TileObjectData.newTile.Height = 5;
+            TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16, 16];
             TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
             TileObjectData.addTile(Type);
 
@@ -63,7 +61,9 @@ namespace UnlimitedFishing.Content.Tiles
         {
             Player player = Main.LocalPlayer;
             player.cursorItemIconEnabled = true;
-            player.cursorItemIconID = ModContent.ItemType<Items.Furniture.ResetMachineItem>();
+            player.cursorItemIconText = "Reset Angler Quest";
+            player.cursorItemIconID = -1;
+
         }
     }
 }

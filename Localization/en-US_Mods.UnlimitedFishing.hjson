@@ -3,4 +3,9 @@ Items: {
 		DisplayName: Reset Machine Item
 		Tooltip: ""
 	}
+
+	ResetMachine: {
+		DisplayName: Reset Machine
+		Tooltip: ""
+	}
 }
